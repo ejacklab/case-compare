@@ -1,7 +1,7 @@
 name: Publish Case Compare
 on:
   push:
-    branches: [main]
+    branches: [main, preview]
   workflow_dispatch:
 permissions:
   contents: read
@@ -9,11 +9,33 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  # Pages only deploys from main, so a push to preview asks main to rebuild.
+  request-deploy:
+    if: github.ref == 'refs/heads/preview'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/dispatches" -f ref=main
+        env:
+          GH_TOKEN: ${{ github.token }}
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir _site && cp index.html _site/
+      - name: Check out the preview branch, if there is one
+        id: preview
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: preview
+          path: preview-src
+      - run: |
+          mkdir _site && cp index.html _site/
+          if [ -f preview-src/index.html ]; then
+            mkdir _site/preview && cp preview-src/index.html _site/preview/
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
