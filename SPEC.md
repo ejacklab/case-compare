@@ -2,6 +2,8 @@ Case Compare
 
 Objective: Help an engineer turn two contrasting cases into a testable algorithm rule by making the relevant input difference and its effect on the decision visible before implementation.
 
+Starting point: Let the engineer enter and edit one problem question before recording the first case. Keep the question visible while comparing cases and trying rules, and restore it when the browser draft is reopened. Do not use the question as an input to the rule.
+
 Core requirements
 1. Record a baseline case. Let the engineer enter named inputs, the expected outcome, and the reason for that outcome.
 2. Create a contrasting case. Let the engineer duplicate the baseline, edit one input, and record a separate expected outcome and reason.
