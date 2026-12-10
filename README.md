@@ -18,4 +18,16 @@ Then open http://127.0.0.1:8000/.
 
 ## Deployment
 
-Select GitHub Actions as the Pages source. A push to main runs `.github/workflows/pages.yml`, which publishes `index.html`.
+Select GitHub Actions as the Pages source. A push to main runs `.github/workflows/pages.yml`, which publishes `index.html` at the site root.
+
+### Preview branch
+
+To try changes on the real site before merging, push them to the `preview` branch:
+
+```sh
+git push -f origin my-branch:preview
+```
+
+The workflow rebuilds the site from main and adds the preview branch's `index.html` at https://ejacklab.github.io/case-compare/preview/. The live app at the root does not change. The preview shares the site's browser storage, so a draft edited in one shows up in the other.
+
+The `preview` branch must contain this workflow file, so branch it from main. Pages deploys only from main, so a push to `preview` triggers a deploy run on main instead of deploying itself.
