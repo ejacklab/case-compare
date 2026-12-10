@@ -8,7 +8,7 @@ Help an engineer turn two contrasting cases into a testable rule. The six core r
 
 The visual reference is the [signed-out Grok homepage](https://grok.com/) with Dark selected. At 1363 × 936 CSS pixels, its centered prompt was 764 px wide and 58 px tall, its center was 41% down the screen, and the heading sat 28 px above it. Quiet actions sat below the prompt. The charcoal canvas and generous open space made the first action clear. These are observations from one desktop viewport, not rules for every screen.
 
-- **Start screen:** Give the problem question priority. Use a charcoal canvas, a centered column up to 760 px wide, a 28 px heading gap, and place the input about 40% down a desktop viewport. Keep **Load example** secondary. Use 20 px side gutters on phones. Do not show case cards or rule controls yet.
+- **Start screen:** Give the problem question priority. Use a midnight-blue canvas with a small, static star cluster in the upper-left background, a centered column up to 760 px wide, a 28 px heading gap, and place the input about 40% down a desktop viewport. Keep **Load example** secondary. Use 20 px side gutters on phones. Do not show case cards or rule controls yet.
 - **Workspace:** After **Start** or **Load example**, give the space to the two cases. Keep the editable question in a compact header. Keep changed values and mismatches visibly labeled. On short viewports, let the header scroll away so it does not cover controls.
 - Borrow the hierarchy and spacing, not Grok's branding, navigation, or chat features.
 
