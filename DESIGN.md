@@ -14,15 +14,23 @@ The visual reference is the [signed-out Grok homepage](https://grok.com/) with D
 
 ## AI research
 
-- **Opt-in:** A "Research this problem with AI" tick box on the start screen, mirrored in the workspace's Research section. When it's ticked, it shows the key, "remember" and model fields.
-- **What it asks:** Three questions, each sent as its own request: what happened and how often; who or what is affected and how badly, including harm or money; and whether someone can catch it and act in time. Answers show their web sources as numbered links.
+Research is its own stage between the start screen and the workspace. It gets a screen because three cited answers need reading room and each question has its own progress; inside the dense workspace it read as a bolted-on form. The screen uses the start screen's sky: the same canvas, brand, star cluster, 760 px column, heading type and pill buttons. Its content starts near the top because the answers are long.
+
+- **Opt-in:** A "Research this problem with AI" tick box under the prompt. Ticking it opens one panel: what Claude will do, the key field (with Show), the model, "Remember", and a plain note on where the key goes and what a run costs. With the box unticked, **Start** goes straight to the workspace.
+- **Key states:** **Start** with the box ticked and no key stays on the start screen and says so at the field. A key that does not start with `sk-ant-` gets a warning that does not block. A key the API rejects (401) is marked at the field, and each failed card offers **Change key**.
+- **Research screen:** The problem is the heading. One status line (`role="status"`) reports progress; the answers themselves are not a live region. Each question is a card that is not run, searching, answered, or failed on its own, and a failed or unfinished card has its own retry. Answers show numbered source links with the site name. A sticky bar holds **Continue to cases** and **Run again**; **Edit problem** and **Key and model** sit above it as quiet actions.
+- **What it asks:** Three questions, each sent as its own request, all started together: what happened and how often; who or what is affected and how badly, including harm or money; and whether someone can catch it and act in time. The card heading for the second one drops the instruction to the model.
+- **Workspace:** One compact Research row shows the tally and leads to the research screen (**View research**, or **Research with AI** when nothing has run). The key and model are not edited in the workspace.
+- **Out of date:** If the problem text changes, the research screen and the workspace row say the answers are for an earlier version and quote it. Per-question retry is hidden until the whole set is run again, so answers for two problems never mix.
 - **How it calls Claude:** The browser calls the Claude Messages API directly, with the `anthropic-dangerous-direct-browser-access` header and the `web_search_20260318` tool, capped at 4 searches per question. It uses plain `fetch` because the page is one file with no build step and loads no third-party scripts. Opus and Sonnet send `fallbacks: "default"`. A paused turn (`pause_turn`) is resumed up to three times.
 - **Keys:** Each user brings their own key, which is kept in sessionStorage, and in localStorage too only if they tick "Remember". It is never in the repo. A Content-Security-Policy limits network requests to `api.anthropic.com`, so a script injected into the page can't send the key anywhere else.
-- **Saving:** Results are saved with the draft. If the problem text changes, a note says the answers are out of date.
+- **Saving:** Results are saved with the draft. A reload never starts a request: a question that was still searching comes back as "not finished" with its own run button.
+- **Network text:** Answers and source titles are rendered as text nodes, and only `http(s)` links are kept.
+- **Motion:** A small spinner, a slow pulse on the placeholder lines and a 0.2 s fade when an answer arrives. All of it is off under `prefers-reduced-motion`.
 
 ## State and evaluation
 
-The question is context for the engineer. The rule does not read it. Keep the same evaluator and the same browser storage key, `case-compare-v1`. New drafts save the screen explicitly. A fresh visit or an untouched legacy example opens the start screen; a customized legacy draft opens the workspace even if its question is blank. Do not classify a draft by whether a question is present. The example is opt-in. Drafts stay on the same browser and site origin.
+The question is context for the engineer. The rule does not read it. Keep the same evaluator and the same browser storage key, `case-compare-v1`. New drafts save the screen explicitly: `start`, `research` or `workspace`. Any other value is classified like a legacy draft, which is also what an older release does with `research`. A saved research screen with no problem and no results opens the start screen. A fresh visit or an untouched legacy example opens the start screen; a customized legacy draft opens the workspace even if its question is blank. Do not classify a draft by whether a question is present. The example is opt-in. Drafts stay on the same browser and site origin.
 
 ## Checks for future edits
 
@@ -30,3 +38,5 @@ The question is context for the engineer. The rule does not read it. Keep the sa
 2. Resume: reload an edited draft, including an older draft with a blank question. Preserve its cases, expectations, and rule. An untouched old sample must not skip the start screen.
 3. Rule behavior: load the release-gate example. Case B disagrees until the rule checks that tested and target revisions match. Changing the problem question alone does not change either result.
 4. Layout: check the desktop reference size and a narrow phone. Also check a real Android keyboard before claiming that focused fields stay clear of the header.
+5. Research: tick the box and choose **Start** with no key, then with a key. Check the research screen while questions are searching, when all are answered, and with one failed and retried. Change the problem and check the out-of-date notes. Go to the cases and back. Reload mid-run and afterwards; no request may start on load.
+6. Research off: with the box unticked, **Start** and **Load example** open the workspace and send nothing. A draft saved before the research stage, or with a damaged `research` value, still opens.
