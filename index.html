@@ -260,7 +260,8 @@ by('example').onclick=()=>{if(confirm('Replace this draft with the release-gate 
 by('clear').onclick=()=>{if(confirm('Clear the problem, both cases, and the current rule?')){state={...blank(),research:{...state.research,for:'',results:[]},screen:'start'};keyIssue='';save();render();by('start-question').focus()}};
 // ---- AI research (Claude API with web search, called from the browser with the user's own key) ----
 const QUESTIONS=['What happened, and how often?','Who or what is affected, and how badly? Include harm or money where relevant.','Can someone catch it and act in time?'];
-const SYSTEM='You help an engineer define a problem before they design a decision rule for it. Research the one question you are given about their problem, using web search for facts, figures and real examples. Answer in plain text in two to four short paragraphs, under 160 words in total, with no Markdown, headings or lists. Give numbers with their year where you can. Say plainly when the evidence is thin. If the problem statement is too vague to research, say what detail is missing, then give the most relevant general evidence you found.';
+const MAX_SEARCHES=5;
+const SYSTEM='You help an engineer define a problem before they design a decision rule for it. Research the one question you are given about their problem, using web search for facts, figures and real examples. You can run at most '+MAX_SEARCHES+' searches, so make each one specific, and cite the pages you rely on. Answer in plain text in two to four short paragraphs, under 160 words in total, with no Markdown, headings or lists. Give numbers with their year where you can. Say plainly when the evidence is thin. If the problem statement is too vague to research, say what detail is missing, then give the most relevant general evidence you found.';
 const KEY_STORE='case-compare-anthropic-key';
 let apiKey='';try{apiKey=localStorage.getItem(KEY_STORE)||sessionStorage.getItem(KEY_STORE)||''}catch{}
 // Display headings. QUESTIONS above is what Claude is asked; the second one carries an extra instruction.
@@ -305,7 +306,9 @@ by('research-run').onclick=()=>runResearch();
 async function ask(question,problem,model){
   const headers={'content-type':'application/json','x-api-key':apiKey,'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true'};
   const body={model,max_tokens:16000,output_config:{effort:'medium'},system:SYSTEM,
-    tools:[{type:'web_search_20260318',name:'web_search',max_uses:4}],
+    // allowed_callers 'direct': Claude calls search itself, so answers carry citations and one failed search
+    // cannot end the whole run (by default this tool version searches from code, where passing max_uses is fatal).
+    tools:[{type:'web_search_20260318',name:'web_search',max_uses:MAX_SEARCHES,allowed_callers:['direct']}],
     messages:[{role:'user',content:'Problem: '+problem+'\n\nQuestion: '+question}]};
   if(model!=='claude-haiku-5-5'){headers['anthropic-beta']='server-side-fallback-2026-07-01';body.fallbacks='default'}
   const content=[];
@@ -327,8 +330,9 @@ async function ask(question,problem,model){
 }
 // Turn text blocks and their web citations into paragraphs of text and [n] markers.
 function toAnswer(content){
-  const sources=[],paras=[[]];
+  const sources=[],paras=[[]];let searched=0,failed=0;
   for(const b of content){
+    if(b.type==='web_search_tool_result'){if(Array.isArray(b.content))searched++;else failed++}
     if(b.type!=='text')continue;
     const parts=b.text.replace(/\*\*/g,'').split(/\n\s*\n/);
     parts.forEach((t,i)=>{if(i>0&&paras.at(-1).length)paras.push([]);if(t)paras.at(-1).push(t)});
@@ -341,7 +345,9 @@ function toAnswer(content){
   }
   const clean=paras.map(p=>p.map(x=>typeof x==='string'?x.replace(/\n/g,' '):x)).filter(p=>p.some(x=>typeof x==='string'&&x.trim()));
   if(!clean.length)throw new Error('Claude returned no answer. Try again.');
-  return {status:'done',paras:clean,sources};
+  // Say so when the answer has no web sources behind it, so general knowledge is not mistaken for research.
+  const note=sources.length?'':failed?'Web search failed for this question, so this answer is not sourced. Try again in a minute.':searched?'Claude searched the web but cited no sources for this answer.':'Claude answered this without searching the web.';
+  return {status:'done',paras:clean,sources,note};
 }
 // Run all three questions, or only the ones listed (a retry). Each is its own request and finishes on its own.
 async function runResearch(only){
@@ -380,6 +386,7 @@ function renderCard(i,x,stale,any){
     else if(!stale)body.push(retry('Try again'))}
   else{
     for(const p of x.paras)body.push(elem('p',{class:'ans'},...p.map(t=>typeof t==='string'?t:elem('sup',{},elem('a',{href:x.sources[t-1]?.url||'#',target:'_blank',rel:'noopener noreferrer','aria-label':'Source '+t},'['+t+']')))));
+    if(!x.sources.length&&x.note){body.push(elem('p',{class:'err'},x.note));if(!stale)body.push(retry('Try again'))}
     if(x.sources.length)body.push(elem('div',{class:'srcs'},elem('h3',{},'Sources'),elem('ol',{},...x.sources.map(s=>{const host=hostOf(s.url);return elem('li',{},elem('a',{href:s.url,target:'_blank',rel:'noopener noreferrer'},s.title),...(host&&!String(s.title).includes(host)?[elem('span',{},' · '+host)]:[]))}))));
   }
   const fresh=card&&shown[i]!==undefined&&card.dataset.state!==state_;
