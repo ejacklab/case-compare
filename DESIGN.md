@@ -28,6 +28,13 @@ Research is its own stage between the start screen and the workspace. It gets a 
 - **Network text:** Answers and source titles are rendered as text nodes, and only `http(s)` links are kept.
 - **Motion:** A small spinner, a slow pulse on the placeholder lines and a 0.2 s fade when an answer arrives. All of it is off under `prefers-reduced-motion`.
 
+## Algorithms
+
+- **Where:** A third stage after research, in the same sky and type, reached from **Write two algorithms** on the research screen. It is offered only once at least one research answer exists. The column widens to 1040 px so two drafts sit left and right; under 760 px they stack.
+- **What it asks:** One request with no web search. It sends the problem, the finished research answers and one source list numbered across all three, and asks for two algorithms that differ in approach or trade-off. Structured output (`output_config.format`) returns name, idea, steps, catches, misses, cost and the source numbers each leans on. Source numbers are mapped back to the research sources; unknown numbers are dropped.
+- **Choosing:** **Use this one** marks a draft as chosen. The workspace shows a compact Algorithm row with the chosen name and **View algorithms**. The choice is context for the engineer; it does not fill in the cases or the rule.
+- **Staleness:** The pair remembers which research it was written from. If the research is run again, a notice says the drafts are out of date.
+
 ## State and evaluation
 
 The question is context for the engineer. The rule does not read it. Keep the same evaluator and the same browser storage key, `case-compare-v1`. New drafts save the screen explicitly: `start`, `research` or `workspace`. Any other value is classified like a legacy draft, which is also what an older release does with `research`. A saved research screen with no problem and no results opens the start screen. A fresh visit or an untouched legacy example opens the start screen; a customized legacy draft opens the workspace even if its question is blank. Do not classify a draft by whether a question is present. The example is opt-in. Drafts stay on the same browser and site origin.
