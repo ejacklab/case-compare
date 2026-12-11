@@ -100,10 +100,10 @@ input::placeholder,textarea::placeholder{color:#a7a7a2;opacity:1}
 .algo-screen .start-inner{max-width:1040px}
 .algo-screen .notice,.algo-screen #algo-ai-host{max-width:760px;margin-inline:auto}
 .algo-screen .notice{margin-bottom:14px}
-.algos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-.algo{background:#101a2e;border:1px solid var(--border);border-radius:20px;padding:1.15rem 1.3rem 1.3rem;outline-offset:3px;overflow-wrap:anywhere}
-.algo[data-picked=true]{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
-.algo.wide{grid-column:1/-1;max-width:760px;width:100%;margin-inline:auto}
+/* Each draft spans eight shared rows, so the same part of A and B starts on the same line. */
+.algos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.algo{background:#101a2e;border:1px solid var(--border);border-radius:20px;padding:1.15rem 1.3rem 1.3rem;outline-offset:3px;overflow-wrap:anywhere;display:grid;grid-row:span 8;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.algo.wide{display:block;grid-row:auto;grid-column:1/-1;max-width:760px;width:100%;margin-inline:auto}
 .algo .tag{margin:0;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
 .algo h2{font-size:1.22rem;line-height:1.35;margin:.2rem 0 .35rem}
 .algo p{margin:0;line-height:1.6}
@@ -112,12 +112,12 @@ input::placeholder,textarea::placeholder{color:#a7a7a2;opacity:1}
 .algo ol.steps{margin:.85rem 0 0;padding-left:1.4rem}
 .algo ol.steps li{margin:.45rem 0;line-height:1.55;color:#e6e8ec}
 .algo ol.steps li::marker{color:var(--teal);font-weight:700}
-.algo dl{margin:.95rem 0 0;padding-top:.8rem;border-top:1px solid var(--border);display:grid;gap:.65rem}
-.algo dt{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.algo dd{margin:.15rem 0 0;line-height:1.55}
+.algo .fact{margin-top:.7rem}
+.algo .fact:first-of-type{margin-top:.95rem;padding-top:.8rem;border-top:1px solid var(--border)}
+.algo .fact h3{margin:0 0 .15rem;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.algo .srcs:empty{display:none}
 .algo a{color:var(--teal)}
 .algo button{margin-top:1rem;border-radius:999px;min-height:42px;padding:.4rem 1.15rem}
-.algo button[aria-pressed=true]{background:var(--green);border-color:var(--teal);color:var(--teal)}
 @media(max-width:760px){.algos{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.ai-fields{grid-template-columns:minmax(0,1fr)}.ai-settings,.q{padding:1rem}.q-body{margin-left:0}.q-body p:first-child,.q-body>.ans:first-child{margin-top:.7rem}}
 @media(max-height:560px){.research-screen{padding-top:4.5rem}.r-bar{position:static}}
@@ -166,28 +166,28 @@ input::placeholder,textarea::placeholder{color:#a7a7a2;opacity:1}
     <p id="research-stale" class="notice" hidden></p>
     <div id="research-out" class="research-out"></div>
     <p id="research-note" class="hint r-note">Claude wrote these answers from a web search. Check a source before you rely on a figure.</p>
-    <div class="r-links"><button id="research-edit" class="quiet" type="button">Edit problem</button><button id="research-settings" class="quiet" type="button" aria-expanded="false" aria-controls="ai-settings">Key and model</button></div>
+    <div class="r-links"><button id="research-edit" class="quiet" type="button">Edit problem</button><button id="research-settings" class="quiet" type="button" aria-expanded="false" aria-controls="ai-settings">Key and model</button><button id="research-continue" class="quiet" type="button">Manual cases</button></div>
     <div id="research-ai-host"></div>
-    <div class="r-bar" id="research-bar"><button id="research-algos" type="button" hidden>Write two algorithms</button><button id="research-continue" type="button">Continue to cases</button><button id="research-run" type="button">Run again</button></div>
+    <div class="r-bar" id="research-bar"><button id="research-algos" type="button" hidden>Compare two algorithms</button><button id="research-run" type="button">Run again</button></div>
   </div>
 </main>
 <main id="algo-screen" class="start-screen research-screen algo-screen" hidden>
   <div class="start-inner">
-    <p class="eyebrow">Algorithms</p>
+    <p class="eyebrow">Compare two algorithms</p>
     <h1 id="algo-title" tabindex="-1"></h1>
     <p id="algo-status" class="r-status" role="status"></p>
     <p id="algo-stale" class="notice" hidden>The research has changed since these were written. Write them again to bring them up to date.</p>
     <div id="algo-out" class="algos"></div>
-    <p id="algo-note" class="hint r-note">Claude wrote these from your research answers. Treat them as drafts to test against real cases.</p>
-    <div class="r-links"><button id="algo-back" class="quiet" type="button">Back to research</button><button id="algo-settings" class="quiet" type="button" aria-expanded="false" aria-controls="ai-settings">Key and model</button></div>
+    <p id="algo-note" class="hint r-note">Claude wrote these from your research answers. Treat them as drafts and check them against real cases.</p>
+    <div class="r-links"><button id="algo-back" class="quiet" type="button">Back to research</button><button id="algo-settings" class="quiet" type="button" aria-expanded="false" aria-controls="ai-settings">Key and model</button><button id="algo-continue" class="quiet" type="button">Manual cases</button></div>
     <div id="algo-ai-host"></div>
-    <div class="r-bar" id="algo-bar"><button id="algo-continue" type="button">Continue to cases</button><button id="algo-run" type="button">Write again</button></div>
+    <div class="r-bar" id="algo-bar"><button id="algo-run" type="button">Write again</button></div>
   </div>
 </main>
 <main id="workspace" class="workspace" hidden>
 <section class="problem"><h2><label for="problem">Problem</label></h2><textarea id="problem" rows="1" placeholder="What problem are you trying to solve?"></textarea></section>
 <section id="research" class="ws-research"><div><h2>Research</h2><p id="ws-research-note" class="hint" aria-live="polite"></p></div><button id="ws-research-open" type="button">Research with AI</button></section>
-<section id="ws-algo" class="ws-research" hidden><div><h2>Algorithm</h2><p id="ws-algo-note" class="hint"></p></div><button id="ws-algo-open" type="button">View algorithms</button></section>
+<section id="ws-algo" class="ws-research" hidden><div><h2>Algorithms</h2><p id="ws-algo-note" class="hint">Two algorithms, written from the research, side by side.</p></div><button id="ws-algo-open" type="button">Compare algorithms</button></section>
 <div id="ai-settings" class="ai-settings" hidden>
   <p class="ai-lead">Claude searches the web and answers three questions: what happened and how often, who is affected and how badly, and whether someone can catch it in time.</p>
   <div class="ai-fields">
@@ -239,7 +239,7 @@ function research(r){r=r&&typeof r==='object'?r:{};const ok=x=>x&&(x.status==='d
 function algos(a){a=a&&typeof a==='object'?a:{};const str=x=>typeof x==='string';
   const ok=x=>x&&str(x.name)&&str(x.idea)&&Array.isArray(x.steps)&&x.steps.every(str)&&str(x.catches)&&str(x.misses)&&str(x.cost)&&Array.isArray(x.sources)&&x.sources.every(y=>y&&str(y.url)&&str(y.title));
   const items=Array.isArray(a.items)&&a.items.length===2&&a.items.every(ok)?a.items:[],failed=!items.length&&a.status==='error'&&str(a.error);
-  return {status:items.length?'done':failed?'error':'idle',error:failed?a.error:'',code:failed?a.code:undefined,basis:str(a.basis)?a.basis:'',items,pick:items.length&&(a.pick===0||a.pick===1)?a.pick:null}}
+  return {status:items.length?'done':failed?'error':'idle',error:failed?a.error:'',code:failed?a.code:undefined,basis:str(a.basis)?a.basis:'',items}}
 let state={...blank(),screen:'start'};
 try{state=restore(localStorage.getItem(key))}catch{}
 state.research=research(state.research);
@@ -467,15 +467,12 @@ function renderResearch(){
   staleBox.textContent=stale?'These answers are for an earlier version of the problem: “'+r.for+'”. Run the research again to update them.':'';
   by('research-note').hidden=!done;
   for(let i=0;i<3;i++)renderCard(i,r.results[i],stale,any);
-  const run=by('research-run'),go=by('research-continue');
+  // Once there is an answer to build on, comparing two algorithms is the next step. The manual cases page stays one quiet link away.
+  const run=by('research-run'),al=by('research-algos'),made=state.algos.items.length===2||state.algos.status==='loading';
   run.hidden=loading>0;run.textContent=any?'Run again':'Run research';
-  go.textContent=fromWorkspace?'Back to cases':'Continue to cases';
-  // Once there is an answer to build on, writing the algorithms is the next step.
-  const al=by('research-algos'),made=state.algos.items.length===2||state.algos.status==='loading';
-  al.hidden=!done||loading>0||stale;al.textContent=made?'View algorithms':'Write two algorithms';
-  run.classList.toggle('primary',!any);al.classList.toggle('primary',any);go.classList.toggle('primary',any&&al.hidden);
-  const first=!any?run:al.hidden?go:al;
-  if(by('research-bar').firstElementChild!==first){by('research-bar').prepend(go);by('research-bar').prepend(first)}
+  by('research-continue').textContent=fromWorkspace?'Back to cases':'Manual cases';
+  al.hidden=!done||loading>0||stale;al.textContent=made?'View the two algorithms':'Compare two algorithms';
+  al.classList.toggle('primary',true);run.classList.toggle('primary',al.hidden);
 }
 // ---- Algorithms: two drafts written from the research answers, shown left and right ----
 const ALGO_SYSTEM='You help an engineer choose how to solve a problem. You are given the problem and research answers about it, with numbered sources. Write two algorithms for solving it that differ in approach or trade-off, for example preventing the failure before it happens versus detecting it afterwards, or a strict check versus a tolerant one. Do not write two variants of the same idea. For each algorithm give: name, at most five words; idea, one sentence on the approach; steps, three to six ordered steps, each one concrete action or check that names the input it reads and what happens on each result; catches, one or two sentences on what it handles well; misses, one or two sentences on what it gets wrong or cannot see; cost, one sentence on the effort to build and run it; sources, the numbers of the listed sources it relies on, or an empty list. Use only the research for facts and figures, and do not invent numbers. Where the research is thin or the problem is vague, state the assumption in the idea. Write plain text with no Markdown. Return exactly two algorithms.';
@@ -532,12 +529,12 @@ function renderAlgos(){
   const a=state.algos,d=researchDigest(),has=a.items.length===2,loading=a.status==='loading',stale=has&&a.basis!==d.basis;
   // Workspace: one compact row that leads back to the two drafts.
   by('ws-algo').hidden=!has;
-  if(has)by('ws-algo-note').textContent=a.pick==null?'Two algorithms written. None chosen yet.':'Chosen: '+a.items[a.pick].name+'. '+a.items[a.pick].idea;
+  if(has)by('ws-algo-note').textContent=a.items[0].name+' and '+a.items[1].name+', side by side.';
   if(state.screen!=='algorithms')return;
   by('algo-title').textContent=state.research.for||state.problem.trim()||'No problem yet';
   const answers=state.research.results.filter(x=>x?.status==='done').length;
   const status=by('algo-status'),text=loading?'Writing two algorithms from your research…'
-    :has?'Two ways to solve it, written from '+(answers===1?'1 research answer':answers+' research answers')+'. Choose one to take to your cases.'
+    :has?'Two ways to solve it, written from '+(answers===1?'1 research answer':answers+' research answers')+'.'
     :a.status==='error'?'The algorithms could not be written.'
     :d.text?'Two ways to solve it, written from your research answers.':'Run the research first. The algorithms are written from its answers.';
   if(status.dataset.text!==text){status.dataset.text=text;status.replaceChildren(...(loading?[elem('span',{class:'spin','aria-hidden':'true'})]:[]),elem('span',{},text))}
@@ -545,14 +542,13 @@ function renderAlgos(){
   const sig=JSON.stringify([a,!!d.text]),out=by('algo-out');
   if(sig!==algoShown){
     const was=out.firstElementChild?.dataset.state,focusAt=[...out.children].findIndex(c=>c.contains(document.activeElement));
-    const tag=i=>elem('p',{class:'tag'},'Algorithm '+'AB'[i]+(a.pick===i?' · Chosen':''));
+    const tag=i=>elem('p',{class:'tag'},'Algorithm '+'AB'[i]);
     let cards;
-    if(has)cards=a.items.map((x,i)=>elem('article',{class:'algo'+(was&&was!=='done'?' fresh':''),'data-state':'done','data-picked':String(a.pick===i),tabindex:'-1','aria-labelledby':'algo-name-'+i},
+    if(has)cards=a.items.map((x,i)=>elem('article',{class:'algo'+(was&&was!=='done'?' fresh':''),'data-state':'done',tabindex:'-1','aria-labelledby':'algo-name-'+i},
       tag(i),elem('h2',{id:'algo-name-'+i},x.name),elem('p',{class:'idea'},x.idea),
       elem('ol',{class:'steps'},...x.steps.map(t=>elem('li',{},t))),
-      elem('dl',{},...[['Catches',x.catches],['Misses',x.misses],['Cost',x.cost]].filter(([,v])=>v).map(([k,v])=>elem('div',{},elem('dt',{},k),elem('dd',{},v)))),
-      ...(x.sources.length?[elem('div',{class:'srcs'},elem('h3',{},'Leans on'),elem('ol',{},...x.sources.map(src=>{const host=hostOf(src.url);return elem('li',{},elem('a',{href:/^https?:\/\//.test(src.url)?src.url:'#',target:'_blank',rel:'noopener noreferrer'},src.title),...(host&&!src.title.includes(host)?[elem('span',{},' · '+host)]:[]))})))]:[]),
-      elem('button',{type:'button','aria-pressed':String(a.pick===i),on:['click',()=>{a.pick=a.pick===i?null:i;save();renderAlgos()}]},a.pick===i?'✓ Chosen':'Use this one')));
+      ...[['Catches',x.catches],['Misses',x.misses],['Cost',x.cost]].map(([k,v])=>elem('div',{class:'fact'},elem('h3',{},k),elem('p',{},v||'Not stated.'))),
+      ...(!x.sources.length?[elem('div',{class:'srcs'})]:[elem('div',{class:'srcs'},elem('h3',{},'Leans on'),elem('ol',{},...x.sources.map(src=>{const host=hostOf(src.url);return elem('li',{},elem('a',{href:/^https?:\/\//.test(src.url)?src.url:'#',target:'_blank',rel:'noopener noreferrer'},src.title),...(host&&!src.title.includes(host)?[elem('span',{},' · '+host)]:[]))})))])));
     else if(loading)cards=[0,1].map(i=>elem('article',{class:'algo','data-state':'loading'},tag(i),elem('div',{class:'skel','aria-hidden':'true'},elem('span'),elem('span'),elem('span'),elem('span'),elem('span'))));
     else if(a.status==='error')cards=[elem('article',{class:'algo wide','data-state':'error',tabindex:'-1'},elem('p',{class:'err'},a.error),
       a.code===401?elem('button',{type:'button',on:['click',()=>{settingsOpen=true;renderAiSettings();by('ai-key').focus();by('ai-key').select()}]},'Change key'):elem('button',{type:'button',on:['click',()=>writeAlgos()]},'Try again'))];
@@ -560,11 +556,10 @@ function renderAlgos(){
     out.replaceChildren(...cards);algoShown=sig;
     if(focusAt>=0)(out.children[focusAt]?.querySelector('button')||out.children[focusAt]||by('algo-title')).focus({preventScroll:true});
   }
-  const run=by('algo-run'),go=by('algo-continue');
-  run.hidden=loading||!d.text;run.textContent=has?'Write again':a.status==='error'?'Try again':'Write two algorithms';
-  go.textContent=fromWorkspace?'Back to cases':'Continue to cases';
-  const first=has||loading||!d.text?go:run;run.classList.toggle('primary',first===run);go.classList.toggle('primary',first===go);
-  if(by('algo-bar').firstElementChild!==first)by('algo-bar').prepend(first);
+  const run=by('algo-run');
+  run.hidden=loading||!d.text;run.textContent=has?'Write again':a.status==='error'?'Try again':'Write two algorithms';run.classList.toggle('primary',!has);
+  by('algo-bar').hidden=run.hidden;
+  by('algo-continue').textContent=fromWorkspace?'Back to cases':'Manual cases';
 }
 render();
 </script></body></html>

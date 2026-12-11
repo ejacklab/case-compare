@@ -30,9 +30,9 @@ Research is its own stage between the start screen and the workspace. It gets a 
 
 ## Algorithms
 
-- **Where:** A third stage after research, in the same sky and type, reached from **Write two algorithms** on the research screen. It is offered only once at least one research answer exists. The column widens to 1040 px so two drafts sit left and right; under 760 px they stack.
+- **Where:** A third stage after research, in the same sky and type, reached from **Compare two algorithms** on the research screen. It is offered only once at least one research answer exists. The column widens to 1040 px so two drafts sit left and right; under 760 px they stack.
 - **What it asks:** One request with no web search. It sends the problem, the finished research answers and one source list numbered across all three, and asks for two algorithms that differ in approach or trade-off. Structured output (`output_config.format`) returns name, idea, steps, catches, misses, cost and the source numbers each leans on. Source numbers are mapped back to the research sources; unknown numbers are dropped.
-- **Choosing:** **Use this one** marks a draft as chosen. The workspace shows a compact Algorithm row with the chosen name and **View algorithms**. The choice is context for the engineer; it does not fill in the cases or the rule.
+- **This is the comparison:** The two drafts side by side are the compare page of the AI flow: Algorithm A on the left, Algorithm B on the right, with nothing to choose. Each draft spans the same eight grid rows (subgrid), so steps, catches, misses, cost and sources start on the same line in both. The older cases and rule workspace is no longer a step in this flow; it stays one quiet **Manual cases** link away and is still where the flow goes when research is not ticked.
 - **Staleness:** The pair remembers which research it was written from. If the research is run again, a notice says the drafts are out of date.
 
 ## State and evaluation
