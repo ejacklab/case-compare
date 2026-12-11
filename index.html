@@ -5,7 +5,7 @@
 :root{color-scheme:light;--ink:#172b37;--muted:#485e6b;--border:#ccd9df;--paper:#f2f7f8;--navy:#112e3d;--teal:#00695f;--amber:#fff1c7;--orange:#704100;--green:#e4f5ed}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.5 system-ui,sans-serif}header{background:var(--navy);color:white;padding:2rem 1rem 1.7rem}header div,main{max-width:980px;margin:auto}header h1{font-size:clamp(2rem,7vw,3.2rem);letter-spacing:-.04em;margin:.15rem 0 .3rem}header p{margin:0;color:#d7e8ed}small,.hint{color:var(--muted);font-size:.9rem}header small{color:#97e0d2;letter-spacing:.1em;text-transform:uppercase;font-weight:700}main{padding:1rem 1rem 3rem}section{background:white;border:1px solid var(--border);border-radius:.8rem;padding:1rem 1.15rem;margin:1rem 0}h2{margin:0 0 .25rem;font-size:1.25rem}.problem{position:sticky;top:0;z-index:2}.problem h2 label{font:inherit}.problem textarea{min-height:0;height:4rem;resize:none}.bar{display:flex;gap:.6rem;flex-wrap:wrap;margin:.7rem 0}button,input,select,textarea{font:inherit;color:inherit;min-width:0}button{border:1px solid var(--teal);border-radius:.45rem;background:white;color:var(--teal);font-weight:650;padding:.42rem .75rem;cursor:pointer}button:hover{background:#e4f5ed}button.primary{background:var(--teal);color:white}input,select,textarea{border:1px solid #a4b8c0;border-radius:.4rem;background:white;padding:.38rem .5rem;width:100%}textarea{resize:vertical;min-height:3.4rem}label{font-size:.9rem;font-weight:650}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #1478a2;outline-offset:2px}.row{display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:center;gap:.45rem;margin:.35rem 0}.row .field{grid-column:1}.row.changed .value{background:var(--amber);border-color:#a16a12}.row button,.cond button{padding:.38rem .52rem}.heads{font-weight:750;font-size:.92rem}.pair{display:grid;gap:.75rem;grid-template-columns:1fr 1fr}.pair article{border:1px solid var(--border);border-radius:.5rem;padding:.7rem}.pair h3{font-size:1rem;margin:0 0 .35rem}.pair label{display:block;margin-top:.4rem}.cond{display:grid;grid-template-columns:1fr 9rem 1fr auto;gap:.45rem;align-items:end;margin:.6rem 0}.cond label span{display:block}.cond input,.cond select{margin-top:.18rem}.out{font-weight:750;padding:.25rem .5rem;border-radius:.3rem;display:inline-block}.ok{background:var(--green);color:#07523e}.bad{background:var(--amber);color:var(--orange)}.result p{margin:.32rem 0}.result ul{margin:.35rem 0;padding-left:1.2rem;font-size:.9rem;overflow-wrap:anywhere}.vis{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(max-width:550px){section{padding:.8rem}.row{grid-template-columns:1fr 1fr auto;gap:.33rem}.row .field{grid-column:1/-1}.row.heads .field{display:none}.cond{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cond label:nth-child(3){grid-column:1/-1}.cond button{justify-self:start}.pair{gap:.4rem}.pair article{padding:.5rem}}@media(prefers-reduced-motion:no-preference){button{transition:background .12s}}
 
 /* A quiet midnight-blue start; the workspace keeps the inputs dense. */
-:root{color-scheme:dark;--ink:#f0f0ee;--muted:#b8b8b4;--border:#36435c;--paper:#080f20;--teal:#a7e0cd;--amber:#3c2c1a;--orange:#ffcf87;--green:#18372e;scroll-padding-top:8rem}
+:root{color-scheme:dark;--ink:#f0f0ee;--muted:#b8b8b4;--border:#36435c;--paper:#080f20;--teal:#a7e0cd;--amber:#3c2c1a;--orange:#ffcf87;--green:#18372e;scroll-padding-top:8rem;scroll-padding-bottom:6rem}
 [hidden]{display:none!important}
 body{background:var(--paper)}
 section,.pair article{background:#101a2e}
@@ -35,24 +35,102 @@ input::placeholder,textarea::placeholder{color:#a7a7a2;opacity:1}
 .workspace .problem textarea{height:2.65rem;resize:vertical;max-height:6rem;display:block}
 @media(max-height:560px){:root{scroll-padding-top:1rem}.workspace .problem{position:static}}
 @media(max-width:450px){.composer{padding-left:.75rem}.start-inner h1{line-height:1.3}}
-/* AI research: an opt-in tick on the start screen and a Research section in the workspace. */
+/* AI research: an opt-in tick on the start screen, a research stage in the same sky, and a compact row in the workspace. */
 .tick{display:flex;gap:.55rem;align-items:center;font-weight:600;cursor:pointer;min-height:44px}
 .tick input{width:1.15rem;height:1.15rem;margin:0;accent-color:#a7e0cd;flex:none}
-.ai-opt{margin-top:.6rem;padding-inline:1rem}
-.ai-settings{display:grid;gap:.65rem;margin:.35rem 0 .5rem;padding:.85rem 1rem;border:1px solid var(--border);border-radius:.6rem;background:#101a2e}
-.ai-settings>label:not(.tick){display:grid;gap:.25rem}
+.ai-opt{margin-top:.6rem}
+.ai-opt>.tick{padding-inline:1rem}
+.ai-settings{display:grid;gap:.8rem;margin:.35rem 0 .5rem;padding:1.1rem 1.25rem 1.15rem;border:1px solid var(--border);border-radius:20px;background:#101a2e;text-align:left}
 .ai-settings p{margin:0}
 .ai-settings a,.q a{color:var(--teal)}
-.research-out{display:grid;gap:.75rem;margin-top:.7rem}
-.q{border:1px solid var(--border);border-radius:.5rem;padding:.7rem .85rem}
-.q h3{font-size:1rem;margin:0 0 .35rem}
-.q p{margin:.45rem 0}
+.ai-lead{color:#dcdfe4}
+.ai-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15rem);gap:.8rem}
+.fld{display:grid;gap:.3rem;align-content:start}
+.ai-settings input:not([type=checkbox]),.ai-settings select{min-height:46px;border-radius:12px;padding:.4rem .8rem}
+.keybox{position:relative}
+.keybox input{padding-right:4.3rem}
+.keybox button{position:absolute;right:5px;top:5px;bottom:5px;border:0;background:transparent;color:var(--muted);border-radius:8px;padding:0 .65rem;font-size:.85rem}
+.keybox button:hover{background:#1c2b49;color:var(--ink)}
+.ai-settings input[aria-invalid=true]{border-color:var(--orange)}
+.fld-msg{color:var(--orange);font-size:.9rem}
+.fld-msg:empty{display:none}
+.research-screen{padding-top:clamp(8rem,16svh,9.5rem);padding-bottom:0}
+.eyebrow{margin:0 0 .45rem;text-align:center;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.research-screen h1{margin-bottom:.55rem;overflow-wrap:anywhere;outline:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.r-status{display:flex;justify-content:center;align-items:center;gap:.55rem;margin:0 0 1.75rem;min-height:1.5rem;text-align:center;color:var(--muted)}
+.spin{flex:none;width:.95rem;height:.95rem;border-radius:50%;border:2px solid #536681;border-top-color:var(--teal)}
+.notice{margin:0 0 14px;padding:.7rem 1rem;border:1px solid #6b5326;border-radius:14px;background:#2a2118;color:var(--orange);font-size:.95rem;overflow-wrap:anywhere}
+.research-out{display:grid;gap:14px}
+.q{background:#101a2e;border:1px solid var(--border);border-radius:20px;padding:1.1rem 1.25rem 1.2rem;outline-offset:3px}
+.q-head{display:flex;gap:.75rem;align-items:flex-start}
+.q-mark{position:relative;flex:none;width:1.75rem;height:1.75rem;border-radius:50%;display:grid;place-items:center;font-size:.85rem;font-weight:700;border:1.5px solid #536681;color:var(--muted)}
+.q h2{font-size:1.06rem;line-height:1.75rem;margin:0}
+.q[data-state=done] .q-mark{background:var(--teal);border-color:var(--teal);color:#0b1427}
+.q[data-state=error] .q-mark{border-color:var(--orange);color:var(--orange)}
+.q[data-state=loading] .q-mark::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid transparent;border-top-color:var(--teal)}
+.q-body{margin-left:2.5rem}
+.q-body p{margin:.55rem 0 0;line-height:1.6}
+.q-body .ans{color:#e6e8ec}
+.q-body .err{color:var(--orange)}
+.q-body button{margin-top:.7rem;border-radius:999px;min-height:40px;padding:.35rem 1rem}
+.q sup{line-height:0}
 .q sup a{text-decoration:none;font-weight:700;padding:0 .12rem}
-.q ol{font-size:.88rem;margin:.4rem 0 0;padding-left:1.4rem;overflow-wrap:anywhere}
-.q .err{color:var(--orange)}
-.stale{color:var(--orange);font-size:.9rem;margin:.5rem 0 0}
+.q sup a:hover,.srcs a:hover{text-decoration:underline}
+.skel{margin-top:.8rem}
+.skel span{display:block;height:.7rem;border-radius:.35rem;background:#1a2740;margin:.6rem 0}
+.skel span:last-child{width:62%}
+.srcs{margin-top:.95rem;padding-top:.7rem;border-top:1px solid var(--border)}
+.srcs h3{margin:0 0 .3rem;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.srcs ol{margin:0;padding-left:1.35rem;font-size:.9rem;overflow-wrap:anywhere}
+.srcs li{margin:.25rem 0}
+.srcs li::marker{color:var(--muted)}
+.srcs a{text-decoration:none}
+.srcs span{color:var(--muted)}
+.r-note{margin:1.1rem 0 0;text-align:center}
+.r-links{display:flex;justify-content:center;flex-wrap:wrap;gap:0 .5rem}
+.r-links .quiet{margin-top:.25rem}
+.r-bar{position:sticky;bottom:0;display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem;margin-top:.25rem;padding:1.6rem 0 1.4rem;background:linear-gradient(to bottom,#080f2000,var(--paper) 1.5rem)}
+.r-bar button{border-radius:999px;min-height:46px;padding:.5rem 1.3rem}
+.ws-research{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap}
+.ws-research>div{flex:1 1 16rem}
+.ws-research p{margin:0}
+.ws-research .stale{color:var(--orange)}
+.ws-research button{flex:none}
+/* Algorithms: two drafts written from the research, side by side in the same sky. */
+.algo-screen .start-inner{max-width:1040px}
+.algo-screen .notice,.algo-screen #algo-ai-host{max-width:760px;margin-inline:auto}
+.algo-screen .notice{margin-bottom:14px}
+/* Each draft spans eight shared rows, so the same part of A and B starts on the same line. */
+.algos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.algo{background:#101a2e;border:1px solid var(--border);border-radius:20px;padding:1.15rem 1.3rem 1.3rem;outline-offset:3px;overflow-wrap:anywhere;display:grid;grid-row:span 8;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.algo.wide{display:block;grid-row:auto;grid-column:1/-1;max-width:760px;width:100%;margin-inline:auto}
+.algo .tag{margin:0;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.algo h2{font-size:1.22rem;line-height:1.35;margin:.2rem 0 .35rem}
+.algo p{margin:0;line-height:1.6}
+.algo .idea{color:#dcdfe4}
+.algo .err{color:var(--orange)}
+.algo ol.steps{margin:.85rem 0 0;padding-left:1.4rem}
+.algo ol.steps li{margin:.45rem 0;line-height:1.55;color:#e6e8ec}
+.algo ol.steps li::marker{color:var(--teal);font-weight:700}
+.algo .fact{margin-top:.7rem}
+.algo .fact:first-of-type{margin-top:.95rem;padding-top:.8rem;border-top:1px solid var(--border)}
+.algo .fact h3{margin:0 0 .15rem;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.algo .srcs:empty{display:none}
+.algo a{color:var(--teal)}
+.algo button{margin-top:1rem;border-radius:999px;min-height:42px;padding:.4rem 1.15rem}
+@media(max-width:760px){.algos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ai-fields{grid-template-columns:minmax(0,1fr)}.ai-settings,.q{padding:1rem}.q-body{margin-left:0}.q-body p:first-child,.q-body>.ans:first-child{margin-top:.7rem}}
+@media(max-height:560px){.research-screen{padding-top:4.5rem}.r-bar{position:static}}
+@media(prefers-reduced-motion:no-preference){
+  .spin,.q[data-state=loading] .q-mark::after{animation:turn .9s linear infinite}
+  .skel span{animation:breathe 1.6s ease-in-out infinite}
+  .q-body.fresh,.ai-settings.fresh,.algo.fresh{animation:arrive .22s ease-out}
+  @keyframes turn{to{transform:rotate(360deg)}}
+  @keyframes breathe{50%{opacity:.45}}
+  @keyframes arrive{from{opacity:0;transform:translateY(4px)}}
+}
 </style></head><body>
-<main id="start-screen" class="start-screen">
+<div id="sky">
   <div class="brand">Case Compare</div>
   <svg class="start-stars" aria-hidden="true" focusable="false" viewBox="0 0 235 115" width="235" height="115">
     <path d="M35 17 36.4 21.6 41 23 36.4 24.4 35 29 33.6 24.4 29 23 33.6 21.6Z" fill="#d6e7ff" opacity=".82"/>
@@ -65,6 +143,8 @@ input::placeholder,textarea::placeholder{color:#a7a7a2;opacity:1}
     <circle cx="158" cy="62" r="1.7" fill="#d6e7ff" opacity=".52"/>
     <circle cx="195" cy="23" r="1.5" fill="#b8d2ff" opacity=".45"/>
   </svg>
+</div>
+<main id="start-screen" class="start-screen">
   <div class="start-inner">
     <h1><label for="start-question" style="font:inherit">What problem are you trying to solve?</label></h1>
     <form id="start-form" class="composer">
@@ -78,19 +158,44 @@ input::placeholder,textarea::placeholder{color:#a7a7a2;opacity:1}
     <button id="start-example" class="quiet" type="button">Load example</button>
   </div>
 </main>
+<main id="research-screen" class="start-screen research-screen" hidden>
+  <div class="start-inner">
+    <p class="eyebrow">Research</p>
+    <h1 id="research-title" tabindex="-1"></h1>
+    <p id="research-status" class="r-status" role="status"></p>
+    <p id="research-stale" class="notice" hidden></p>
+    <div id="research-out" class="research-out"></div>
+    <p id="research-note" class="hint r-note">Claude wrote these answers from a web search. Check a source before you rely on a figure.</p>
+    <div class="r-links"><button id="research-edit" class="quiet" type="button">Edit problem</button><button id="research-settings" class="quiet" type="button" aria-expanded="false" aria-controls="ai-settings">Key and model</button><button id="research-continue" class="quiet" type="button">Manual cases</button></div>
+    <div id="research-ai-host"></div>
+    <div class="r-bar" id="research-bar"><button id="research-algos" type="button" hidden>Compare two algorithms</button><button id="research-run" type="button">Run again</button></div>
+  </div>
+</main>
+<main id="algo-screen" class="start-screen research-screen algo-screen" hidden>
+  <div class="start-inner">
+    <p class="eyebrow">Compare two algorithms</p>
+    <h1 id="algo-title" tabindex="-1"></h1>
+    <p id="algo-status" class="r-status" role="status"></p>
+    <p id="algo-stale" class="notice" hidden>The research has changed since these were written. Write them again to bring them up to date.</p>
+    <div id="algo-out" class="algos"></div>
+    <p id="algo-note" class="hint r-note">Claude wrote these from your research answers. Treat them as drafts and check them against real cases.</p>
+    <div class="r-links"><button id="algo-back" class="quiet" type="button">Back to research</button><button id="algo-settings" class="quiet" type="button" aria-expanded="false" aria-controls="ai-settings">Key and model</button><button id="algo-continue" class="quiet" type="button">Manual cases</button></div>
+    <div id="algo-ai-host"></div>
+    <div class="r-bar" id="algo-bar"><button id="algo-run" type="button">Write again</button></div>
+  </div>
+</main>
 <main id="workspace" class="workspace" hidden>
 <section class="problem"><h2><label for="problem">Problem</label></h2><textarea id="problem" rows="1" placeholder="What problem are you trying to solve?"></textarea></section>
-<section id="research"><h2>Research</h2>
-<label class="tick"><input type="checkbox" id="ws-research"> Research this problem with AI</label>
-<div id="ws-ai-host"></div>
-<div class="bar" id="research-bar"><button id="research-run" class="primary" type="button">Run research</button></div>
-<div id="research-out" class="research-out" aria-live="polite"></div>
-</section>
+<section id="research" class="ws-research"><div><h2>Research</h2><p id="ws-research-note" class="hint" aria-live="polite"></p></div><button id="ws-research-open" type="button">Research with AI</button></section>
+<section id="ws-algo" class="ws-research" hidden><div><h2>Algorithms</h2><p id="ws-algo-note" class="hint">Two algorithms, written from the research, side by side.</p></div><button id="ws-algo-open" type="button">Compare algorithms</button></section>
 <div id="ai-settings" class="ai-settings" hidden>
-  <p class="hint">Claude searches the web to answer three questions about your problem. Your Anthropic API key goes only to api.anthropic.com and is billed to your account, from a few cents to about 30 cents a run depending on the model. <a href="https://platform.claude.com/" target="_blank" rel="noopener">Get a key in the Claude Console</a>.</p>
-  <label>Anthropic API key<input id="ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..."></label>
+  <p class="ai-lead">Claude searches the web and answers three questions: what happened and how often, who is affected and how badly, and whether someone can catch it in time.</p>
+  <div class="ai-fields">
+    <div class="fld"><label for="ai-key">Anthropic API key</label><div class="keybox"><input id="ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..." aria-describedby="ai-key-msg ai-trust"><button id="ai-key-show" type="button" aria-pressed="false" aria-label="Show the key">Show</button></div><p id="ai-key-msg" class="fld-msg" aria-live="polite"></p></div>
+    <div class="fld"><label for="ai-model">Model</label><select id="ai-model"><option value="claude-opus-5-5">Opus 5.5 (most thorough)</option><option value="claude-sonnet-5-5">Sonnet 5.5</option><option value="claude-haiku-5-5">Haiku 5.5 (cheapest)</option></select></div>
+  </div>
   <label class="tick"><input type="checkbox" id="ai-remember"> Remember the key on this device</label>
-  <label>Model<select id="ai-model"><option value="claude-opus-5-5">Claude Opus 5.5 (most thorough)</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5</option><option value="claude-haiku-5-5">Claude Haiku 5.5 (cheapest)</option></select></label>
+  <p id="ai-trust" class="hint">Your key stays in this browser and goes only to api.anthropic.com, with your problem statement. Unless you tick Remember, it is forgotten when you close this tab. Each run is billed to your Anthropic account, from a few cents to about 30 cents depending on the model. <a href="https://platform.claude.com/" target="_blank" rel="noopener">Get a key in the Claude Console</a>.</p>
 </div>
 <section><h2>Compare two cases</h2><div class="hint">Enter a real baseline. Copy it to Case B, then change one value and state the outcome you expect.</div>
 <div class="bar"><button id="copy" class="primary">Copy A into B</button><button id="addField">Add field</button><button id="example">Load example</button><button id="clear">Start blank</button></div>
@@ -98,13 +203,15 @@ input::placeholder,textarea::placeholder{color:#a7a7a2;opacity:1}
 <div class="pair" style="margin-top:.7rem" id="labels"></div></section>
 <section><h2>Try a rule</h2><div class="hint">The rule passes when every condition is true. Values are compared as exact text. Missing values are reported, not guessed.</div><div id="conditions"></div><div class="bar"><button id="addCondition">Add condition</button></div><div class="pair"><label>When all conditions pass<input id="yes" autocomplete="off"></label><label>Otherwise<input id="no" autocomplete="off"></label></div></section>
 <section><h2>See where it disagrees</h2><div class="hint">A match covers only these examples. Edit a case or the rule to try another.</div><div class="pair" id="results" aria-live="polite" style="margin-top:.65rem"></div></section>
-<p class="hint">Edits stay on this device in this browser when local storage is available. Nothing is sent anywhere unless you run AI research, which sends only the problem statement to the Claude API with your key.</p>
+<p class="hint">Edits stay on this device in this browser when local storage is available. Nothing is sent anywhere unless you run AI research, which sends the problem statement, and the research answers when you ask for algorithms, to the Claude API with your key.</p>
 </main>
 <script>
 'use strict';
 const example=()=>({problem:'When can a release advance after testing?',fields:[{id:1,name:'target_revision',a:'B',b:'B'},{id:2,name:'tested_revision',a:'B',b:'A'},{id:3,name:'verdict',a:'PASS',b:'PASS'}],labels:{a:{expected:'Can advance',reason:'The report covers the revision we are releasing.'},b:{expected:'Hold',reason:'The PASS is for a different revision.'}},conds:[{id:4,left:3,mode:'isText',right:'PASS'}],yes:'Can advance',no:'Hold',next:5});
 const blank=()=>({problem:'',fields:[{id:1,name:'',a:'',b:''}],labels:{a:{expected:'',reason:''},b:{expected:'',reason:''}},conds:[{id:2,left:1,mode:'isText',right:''}],yes:'',no:'',next:3});
 const key='case-compare-v1';
+// 'research' was added with the research stage. Any other value falls through to the legacy check below.
+const SCREENS=['start','workspace','research','algorithms'];
 // Old releases saved a starter immediately. Match the starter's actual content,
 // not the existence of storage or the presence of the question.
 function workSignature(s){return JSON.stringify([
@@ -118,17 +225,27 @@ function restore(raw){
     const s=JSON.parse(raw);
     if(!s||!Array.isArray(s.fields)||!Array.isArray(s.conds)||!s.labels?.a||!s.labels?.b||!Number.isInteger(s.next))return initial;
     const problem=typeof s.problem==='string'?s.problem:'';
-    if(s.screen==='start'||s.screen==='workspace')return {...s,problem};
+    if(SCREENS.includes(s.screen))return {...s,problem};
     const starter=example(), signature=workSignature(s);
     if((signature===workSignature(starter)&&(!problem||problem===starter.problem))||(signature===workSignature(blank())&&!problem))return initial;
     return {...s,problem,screen:'workspace'};
   }catch{return initial}
 }
 const MODELS=['claude-opus-5-5','claude-sonnet-5-5','claude-haiku-5-5'];
-function research(r){r=r&&typeof r==='object'?r:{};return {on:r.on===true,model:MODELS.includes(r.model)?r.model:MODELS[0],for:typeof r.for==='string'?r.for:'',results:Array.isArray(r.results)?r.results.map(x=>x&&x.status==='done'||x&&x.status==='error'?x:null):[]}}
+// Keep only finished answers and errors. A question that was still loading when the page closed comes back as null (not finished).
+function research(r){r=r&&typeof r==='object'?r:{};const ok=x=>x&&(x.status==='done'?Array.isArray(x.paras)&&x.paras.every(Array.isArray)&&Array.isArray(x.sources):x.status==='error');
+  return {on:r.on===true,model:MODELS.includes(r.model)?r.model:MODELS[0],for:typeof r.for==='string'?r.for:'',results:Array.isArray(r.results)&&r.results.some(ok)?[0,1,2].map(i=>ok(r.results[i])?r.results[i]:null):[]}}
+// Two algorithm drafts written from the research. A pair that was still being written when the page closed is dropped.
+function algos(a){a=a&&typeof a==='object'?a:{};const str=x=>typeof x==='string';
+  const ok=x=>x&&str(x.name)&&str(x.idea)&&Array.isArray(x.steps)&&x.steps.every(str)&&str(x.catches)&&str(x.misses)&&str(x.cost)&&Array.isArray(x.sources)&&x.sources.every(y=>y&&str(y.url)&&str(y.title));
+  const items=Array.isArray(a.items)&&a.items.length===2&&a.items.every(ok)?a.items:[],failed=!items.length&&a.status==='error'&&str(a.error);
+  return {status:items.length?'done':failed?'error':'idle',error:failed?a.error:'',code:failed?a.code:undefined,basis:str(a.basis)?a.basis:'',items}}
 let state={...blank(),screen:'start'};
 try{state=restore(localStorage.getItem(key))}catch{}
 state.research=research(state.research);
+state.algos=algos(state.algos);
+if(state.screen==='algorithms'&&!state.research.results.length)state.screen='research';
+if(state.screen==='research'&&!state.problem.trim()&&!state.research.results.length)state.screen='start';
 const by=id=>document.getElementById(id);
 function elem(tag,props={},...children){const n=document.createElement(tag);for(const [k,v] of Object.entries(props)){if(k==='on')n.addEventListener(v[0],v[1]);else if(k==='class')n.className=v;else if(k==='value')n.value=v;else n.setAttribute(k,v)}n.append(...children);return n}
 function compare(s,side){if(!s.conds.length)return {missing:['Add a condition to try a rule.'],trace:[]};const map=new Map(s.fields.map(f=>[f.id,f]));const missing=[],trace=[];let ok=true;
@@ -159,54 +276,81 @@ elem('label',{},elem('span',{},'Comparison'),select([['isText','equals text'],['
 elem('label',{},elem('span',{},c.mode.endsWith('Field')?'Other field':'Text value'),c.mode.endsWith('Field')?select(choices(),c.right,t+' other field',v=>c.right=v?Number(v):''):textInput(c.right,t+' text value',v=>c.right=v)),
 elem('button',{type:'button','aria-label':'Remove '+t,on:['click',()=>{state.conds=state.conds.filter(x=>x.id!==c.id);render()}]},'Remove'))}))}
 function render(){
-  const starting=state.screen==='start';
-  by('start-screen').hidden=!starting;by('workspace').hidden=starting;
-  renderAiSettings(starting);
-  if(starting){
+  const screen=state.screen;
+  by('start-screen').hidden=screen!=='start';by('research-screen').hidden=screen!=='research';by('algo-screen').hidden=screen!=='algorithms';by('workspace').hidden=screen!=='workspace';by('sky').hidden=screen==='workspace';
+  renderAiSettings();
+  if(screen==='start'){
     by('start-question').value=state.problem;by('start-go').disabled=!state.problem.trim();
     return;
   }
-  renderResearch();
+  renderResearch();renderAlgos();
+  if(screen==='research'||screen==='algorithms')return;
   by('problem').value=state.problem;renderFields();renderLabels();renderConditions();by('yes').value=state.yes;by('no').value=state.no;recalc()
 }
-function openWorkspace(draft){state={...draft,research:state.research,screen:'workspace'};render();by('fields').querySelector('input')?.focus()}
+function openWorkspace(draft){state={...draft,research:state.research,algos:state.algos,screen:'workspace'};render();scrollTo(0,0);by('fields').querySelector('input')?.focus()}
 by('start-question').oninput=e=>{state.problem=e.target.value;by('start-go').disabled=!state.problem.trim();save()};
-by('start-form').onsubmit=e=>{e.preventDefault();const problem=state.problem.trim();if(!problem)return;openWorkspace({...state,problem});if(state.research.on&&apiKey)runResearch()};
+by('start-form').onsubmit=e=>{e.preventDefault();const problem=state.problem.trim(),r=state.research;if(!problem)return;
+  if(!r.on){openWorkspace({...state,problem});return}
+  const answered=r.results.length>0&&r.for===problem;
+  if(!apiKey&&!answered){keyIssue='missing';renderKeyMsg();by('ai-key').focus();return}
+  state.problem=problem;openResearch(false);if(!answered)runResearch()};
 by('start-example').onclick=()=>{if(state.problem.trim()&&!confirm('Replace this question with the release-gate example?'))return;openWorkspace(example())};
-by('problem').oninput=e=>{state.problem=e.target.value;save();renderResearch()};
+by('problem').oninput=e=>{state.problem=e.target.value;wsHint='';save();renderResearch()};
 for(const k of ['yes','no'])by(k).oninput=e=>{state[k]=e.target.value;recalc()};
 by('copy').onclick=()=>{if(state.fields.some(f=>f.b&&f.b!==f.a)&&!confirm('Replace Case B inputs and expected outcome with Case A?'))return;for(const f of state.fields)f.b=f.a;state.labels.b={...state.labels.a};render()};
 by('addField').onclick=()=>{state.fields.push({id:state.next++,name:'',a:'',b:''});render();by('fields').lastElementChild.querySelector('input').focus()};
 by('addCondition').onclick=()=>{state.conds.push({id:state.next++,left:state.fields[0]?.id||'',mode:'isText',right:''});render();by('conditions').lastElementChild.querySelector('select').focus()};
 by('example').onclick=()=>{if(confirm('Replace this draft with the release-gate example?'))openWorkspace(example())};
-by('clear').onclick=()=>{if(confirm('Clear the problem, both cases, and the current rule?')){state={...blank(),research:{...state.research,for:'',results:[]},screen:'start'};save();render();by('start-question').focus()}};
+by('clear').onclick=()=>{if(confirm('Clear the problem, both cases, and the current rule?')){state={...blank(),research:{...state.research,for:'',results:[]},algos:algos(),screen:'start'};algoRun++;keyIssue='';save();render();by('start-question').focus()}};
 // ---- AI research (Claude API with web search, called from the browser with the user's own key) ----
 const QUESTIONS=['What happened, and how often?','Who or what is affected, and how badly? Include harm or money where relevant.','Can someone catch it and act in time?'];
-const SYSTEM='You help an engineer define a problem before they design a decision rule for it. Research the one question you are given about their problem, using web search for facts, figures and real examples. Answer in plain text in two to four short paragraphs, under 160 words in total, with no Markdown, headings or lists. Give numbers with their year where you can. Say plainly when the evidence is thin. If the problem statement is too vague to research, say what detail is missing, then give the most relevant general evidence you found.';
+const MAX_SEARCHES=5;
+const SYSTEM='You help an engineer define a problem before they design a decision rule for it. Research the one question you are given about their problem, using web search for facts, figures and real examples. You can run at most '+MAX_SEARCHES+' searches, so make each one specific, and cite the pages you rely on. Answer in plain text in two to four short paragraphs, under 160 words in total, with no Markdown, headings or lists. Give numbers with their year where you can. Say plainly when the evidence is thin. If the problem statement is too vague to research, say what detail is missing, then give the most relevant general evidence you found.';
 const KEY_STORE='case-compare-anthropic-key';
 let apiKey='';try{apiKey=localStorage.getItem(KEY_STORE)||sessionStorage.getItem(KEY_STORE)||''}catch{}
-let running=false;
-function renderAiSettings(starting){
-  const r=state.research,host=by(starting?'start-ai-host':'ws-ai-host'),box=by('ai-settings');
-  if(box.parentNode!==host)host.append(box);
-  box.hidden=!r.on;by('start-research').checked=by('ws-research').checked=r.on;
-  by('ai-key').value=apiKey;by('ai-model').value=r.model;
-  try{by('ai-remember').checked=!!localStorage.getItem(KEY_STORE)}catch{}
+// Display headings. QUESTIONS above is what Claude is asked; the second one carries an extra instruction.
+const TITLES=['What happened, and how often?','Who or what is affected, and how badly?','Can someone catch it and act in time?'];
+// Not saved: a key problem to show ('missing' or 'rejected'), whether the key panel is open on the research screen, and where the research screen was opened from.
+let keyIssue='',settingsOpen=false,fromWorkspace=false,wsHint='';
+const busy=()=>state.research.results.some(x=>x?.status==='loading');
+function renderKeyMsg(){
+  const starting=state.screen==='start';
+  by('ai-key').setAttribute('aria-invalid',String(!!keyIssue));
+  const algo=state.screen==='algorithms';
+  by('ai-key-msg').textContent=keyIssue==='missing'?'Add your Anthropic API key to '+(algo?'write the algorithms':'run research')+(starting?', or untick the box to go straight to your cases.':'.')
+    :keyIssue==='rejected'?'Anthropic did not accept this key. Check it, then '+(algo?'try again.':'run the research again.')
+    :apiKey&&!apiKey.startsWith('sk-ant-')?'This does not look like an Anthropic key. They start with sk-ant-.':'';
 }
-function setResearchOn(on){state.research.on=on;save();render();if(on&&!apiKey)by('ai-key').focus()}
-by('start-research').onchange=e=>setResearchOn(e.target.checked);
-by('ws-research').onchange=e=>setResearchOn(e.target.checked);
+function renderAiSettings(){
+  const r=state.research,screen=state.screen,box=by('ai-settings'),host=by(screen==='research'?'research-ai-host':screen==='algorithms'?'algo-ai-host':'start-ai-host');
+  const show=screen==='start'?r.on:(screen==='research'||screen==='algorithms')&&settingsOpen;
+  if(box.parentNode!==host)host.append(box);
+  box.classList.toggle('fresh',show&&box.hidden);box.hidden=!show;
+  by('start-research').checked=r.on;for(const id of ['research-settings','algo-settings'])by(id).setAttribute('aria-expanded',String(settingsOpen));
+  if(by('ai-key').value.trim()!==apiKey)by('ai-key').value=apiKey;
+  by('ai-model').value=r.model;
+  try{by('ai-remember').checked=!!localStorage.getItem(KEY_STORE)}catch{}
+  renderKeyMsg();
+}
+by('start-research').onchange=e=>{state.research.on=e.target.checked;if(!e.target.checked)keyIssue='';save();render();if(state.research.on&&!apiKey)by('ai-key').focus()};
 function storeKey(){try{sessionStorage.setItem(KEY_STORE,apiKey);if(by('ai-remember').checked&&apiKey)localStorage.setItem(KEY_STORE,apiKey);else localStorage.removeItem(KEY_STORE)}catch{}}
-by('ai-key').oninput=e=>{apiKey=e.target.value.trim();storeKey();if(state.screen==='workspace')renderResearch()};
+by('ai-key').oninput=e=>{apiKey=e.target.value.trim();keyIssue='';storeKey();renderKeyMsg()};
+by('ai-key-show').onclick=e=>{const k=by('ai-key'),show=k.type==='password';k.type=show?'text':'password';e.target.textContent=show?'Hide':'Show';e.target.setAttribute('aria-pressed',String(show))};
 by('ai-remember').onchange=storeKey;
 by('ai-model').onchange=e=>{state.research.model=e.target.value;save()};
+function openResearch(from){fromWorkspace=from;state.screen='research';settingsOpen=!apiKey;save();render();scrollTo(0,0);by('research-title').focus({preventScroll:true})}
+by('ws-research-open').onclick=()=>{
+  if(!state.problem.trim()&&!state.research.results.length){wsHint='Write the problem above first.';renderResearch();by('problem').focus();return}
+  if(!state.research.results.length)state.research.on=true;
+  openResearch(true)};
+by('research-continue').onclick=()=>{const back=fromWorkspace;openWorkspace(state);if(back)by('ws-research-open').focus()};
+by('research-edit').onclick=()=>{state.screen='start';save();render();scrollTo(0,0);by('start-question').focus()};
+by('research-settings').onclick=()=>{settingsOpen=!settingsOpen;renderAiSettings();if(settingsOpen)by('ai-key').focus()};
 by('research-run').onclick=()=>runResearch();
 
-async function ask(question,problem,model){
-  const headers={'content-type':'application/json','x-api-key':apiKey,'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true'};
-  const body={model,max_tokens:16000,output_config:{effort:'medium'},system:SYSTEM,
-    tools:[{type:'web_search_20260318',name:'web_search',max_uses:4}],
-    messages:[{role:'user',content:'Problem: '+problem+'\n\nQuestion: '+question}]};
+// One Messages API call, resumed while the server-side tool loop is paused. Returns the content blocks.
+async function claude(body){
+  const model=body.model,headers={'content-type':'application/json','x-api-key':apiKey,'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true'};
   if(model!=='claude-haiku-5-5'){headers['anthropic-beta']='server-side-fallback-2026-07-01';body.fallbacks='default'}
   const content=[];
   for(let turn=0;turn<4;turn++){
@@ -215,20 +359,28 @@ async function ask(question,problem,model){
     catch{throw new Error('Could not reach the Claude API. Check your connection and try again.')}
     const data=await res.json().catch(()=>null);
     if(!res.ok){const m=data?.error?.message||'';
-      throw new Error(res.status===401?'The API key was not accepted.':res.status===429?'Rate limited. Wait a minute and try again.':res.status===529?'Claude is overloaded right now. Try again shortly.':'The Claude API returned an error ('+res.status+')'+(m?': '+m:'.'))}
+      throw Object.assign(new Error(res.status===401?'The API key was not accepted.':res.status===429?'Rate limited. Wait a minute and try again.':res.status===529?'Claude is overloaded right now. Try again shortly.':'The Claude API returned an error ('+res.status+')'+(m?': '+m:'.')),{code:res.status})}
     content.push(...(data.content||[]));
-    if(data.stop_reason==='refusal')throw new Error('Claude declined to answer this question.');
+    if(data.stop_reason==='refusal')throw new Error('Claude declined to answer this.');
     if(data.stop_reason!=='pause_turn')break;
     // Resume a paused server-side search loop: send the paused turn back unchanged.
     body.messages=[...body.messages,{role:'assistant',content:data.content}];
     if(data.container?.id)body.container=data.container.id;
   }
-  return toAnswer(content);
+  return content;
+}
+async function ask(question,problem,model){
+  return toAnswer(await claude({model,max_tokens:16000,output_config:{effort:'medium'},system:SYSTEM,
+    // allowed_callers 'direct': Claude calls search itself, so answers carry citations and one failed search
+    // cannot end the whole run (by default this tool version searches from code, where passing max_uses is fatal).
+    tools:[{type:'web_search_20260318',name:'web_search',max_uses:MAX_SEARCHES,allowed_callers:['direct']}],
+    messages:[{role:'user',content:'Problem: '+problem+'\n\nQuestion: '+question}]}));
 }
 // Turn text blocks and their web citations into paragraphs of text and [n] markers.
 function toAnswer(content){
-  const sources=[],paras=[[]];
+  const sources=[],paras=[[]];let searched=0,failed=0;
   for(const b of content){
+    if(b.type==='web_search_tool_result'){if(Array.isArray(b.content))searched++;else failed++}
     if(b.type!=='text')continue;
     const parts=b.text.replace(/\*\*/g,'').split(/\n\s*\n/);
     parts.forEach((t,i)=>{if(i>0&&paras.at(-1).length)paras.push([]);if(t)paras.at(-1).push(t)});
@@ -241,40 +393,173 @@ function toAnswer(content){
   }
   const clean=paras.map(p=>p.map(x=>typeof x==='string'?x.replace(/\n/g,' '):x)).filter(p=>p.some(x=>typeof x==='string'&&x.trim()));
   if(!clean.length)throw new Error('Claude returned no answer. Try again.');
-  return {status:'done',paras:clean,sources};
+  // Say so when the answer has no web sources behind it, so general knowledge is not mistaken for research.
+  const note=sources.length?'':failed?'Web search failed for this question, so this answer is not sourced. Try again in a minute.':searched?'Claude searched the web but cited no sources for this answer.':'Claude answered this without searching the web.';
+  return {status:'done',paras:clean,sources,note};
 }
-async function runResearch(){
+// Run all three questions, or only the ones listed (a retry). Each is its own request and finishes on its own.
+async function runResearch(only){
   const r=state.research,problem=state.problem.trim();
-  if(running)return;
-  if(!problem){by('problem').focus();return}
-  if(!apiKey){r.on=true;render();by('ai-key').focus();return}
-  running=true;r.for=problem;r.results=QUESTIONS.map(()=>({status:'loading'}));renderResearch();
-  await Promise.all(QUESTIONS.map(async(q,i)=>{
-    try{r.results[i]=await ask(q,problem,r.model)}catch(e){r.results[i]={status:'error',error:e.message}}
+  if(!problem){by('research-edit').focus();return}
+  if(!apiKey){keyIssue='missing';settingsOpen=true;renderAiSettings();by('ai-key').focus();return}
+  const all=!only||!r.results.length||r.for!==problem;
+  if(all&&busy())return;
+  const todo=(all?[0,1,2]:only).filter(i=>all||r.results[i]?.status!=='loading');
+  if(all){r.for=problem;r.results=[null,null,null]}
+  for(const i of todo)r.results[i]={status:'loading'};
+  if(keyIssue==='missing')keyIssue='';
+  const hadFocus=document.activeElement===by('research-run');
+  save();renderAiSettings();renderResearch();
+  if(hadFocus)by('research-title').focus({preventScroll:true});
+  await Promise.all(todo.map(async i=>{
+    const mine=r.results[i];let x;
+    try{x=await ask(QUESTIONS[i],problem,r.model)}catch(e){x={status:'error',error:e.message};if(e.code)x.code=e.code}
+    if(r.results[i]!==mine)return;
+    r.results[i]=x;
+    if(x.code===401&&r===state.research){keyIssue='rejected';settingsOpen=true;renderAiSettings()}
     save();renderResearch();
   }));
-  running=false;renderResearch();
+}
+function hostOf(url){try{return new URL(url).hostname.replace(/^www\./,'')}catch{return ''}}
+const shown=[];
+function renderCard(i,x,stale,any){
+  const sig=JSON.stringify([x,stale,any]),out=by('research-out');
+  let card=out.children[i];
+  if(card&&shown[i]===sig)return;
+  const state_=!x?'idle':x.status,body=[],retry=label=>elem('button',{type:'button',on:['click',()=>{runResearch([i]);by('research-out').children[i]?.focus()}]},label);
+  if(!x){body.push(elem('p',{class:'hint'},any?'This question was not finished.':'Not run yet.'));if(any&&!stale)body.push(retry('Run this question'))}
+  else if(x.status==='loading')body.push(elem('p',{class:'hint'},'Searching the web…'),elem('div',{class:'skel','aria-hidden':'true'},elem('span'),elem('span'),elem('span')));
+  else if(x.status==='error'){body.push(elem('p',{class:'err'},x.error));
+    if(x.code===401)body.push(elem('button',{type:'button',on:['click',()=>{settingsOpen=true;renderAiSettings();by('ai-key').focus();by('ai-key').select()}]},'Change key'));
+    else if(!stale)body.push(retry('Try again'))}
+  else{
+    for(const p of x.paras)body.push(elem('p',{class:'ans'},...p.map(t=>typeof t==='string'?t:elem('sup',{},elem('a',{href:x.sources[t-1]?.url||'#',target:'_blank',rel:'noopener noreferrer','aria-label':'Source '+t},'['+t+']')))));
+    if(!x.sources.length&&x.note){body.push(elem('p',{class:'err'},x.note));if(!stale)body.push(retry('Try again'))}
+    if(x.sources.length)body.push(elem('div',{class:'srcs'},elem('h3',{},'Sources'),elem('ol',{},...x.sources.map(s=>{const host=hostOf(s.url);return elem('li',{},elem('a',{href:s.url,target:'_blank',rel:'noopener noreferrer'},s.title),...(host&&!String(s.title).includes(host)?[elem('span',{},' · '+host)]:[]))}))));
+  }
+  const fresh=card&&shown[i]!==undefined&&card.dataset.state!==state_;
+  const next=elem('article',{class:'q','data-state':state_,tabindex:'-1','aria-labelledby':'q-title-'+i},
+    elem('div',{class:'q-head'},elem('span',{class:'q-mark','aria-hidden':'true'},String(i+1)),elem('h2',{id:'q-title-'+i},TITLES[i])),
+    elem('div',{class:'q-body'+(fresh?' fresh':'')},...body));
+  const hadFocus=card&&card.contains(document.activeElement);
+  if(card)card.replaceWith(next);else out.append(next);
+  if(hadFocus)next.focus({preventScroll:true});
+  shown[i]=sig;
 }
 function renderResearch(){
-  const r=state.research,out=by('research-out'),btn=by('research-run');
-  by('research-bar').hidden=!r.on;
-  btn.disabled=running;btn.textContent=running?'Researching…':r.results.length?'Run research again':'Run research';
-  if(!r.on){out.replaceChildren();return}
-  const nodes=[];
-  if(!apiKey)nodes.push(elem('p',{class:'hint'},'Add your Anthropic API key above to run research.'));
-  if(r.results.length&&r.for&&r.for!==state.problem.trim())nodes.push(elem('p',{class:'stale'},'These answers are for an earlier version of the problem. Run research again to update them.'));
-  if(r.results.length)QUESTIONS.forEach((q,i)=>{
-    const x=r.results[i],body=[];
-    if(!x)body.push(elem('p',{class:'hint'},'Not run yet.'));
-    else if(x.status==='loading')body.push(elem('p',{class:'hint'},'Searching the web…'));
-    else if(x.status==='error')body.push(elem('p',{class:'err'},x.error));
-    else{
-      for(const p of x.paras)body.push(elem('p',{},...p.map(t=>typeof t==='string'?t:elem('sup',{},elem('a',{href:x.sources[t-1]?.url||'#',target:'_blank',rel:'noopener noreferrer','aria-label':'Source '+t},'['+t+']')))));
-      if(x.sources.length)body.push(elem('ol',{},...x.sources.map(s=>elem('li',{},elem('a',{href:s.url,target:'_blank',rel:'noopener noreferrer'},s.title)))));
-    }
-    nodes.push(elem('article',{class:'q'},elem('h3',{},(i+1)+'. '+q),...body));
-  });
-  out.replaceChildren(...nodes);
+  const r=state.research,problem=state.problem.trim(),any=r.results.length>0;
+  const count=s=>r.results.filter(x=>x?.status===s).length,done=count('done'),failed=count('error'),loading=count('loading'),idle=any?3-done-failed-loading:0;
+  const stale=any&&!!r.for&&r.for!==problem,sources=r.results.reduce((n,x)=>n+(x?.status==='done'?x.sources.length:0),0);
+  const tally=done+' of 3 answered';
+  // Workspace: one compact row that leads back to the research screen.
+  const note=by('ws-research-note');
+  note.replaceChildren(wsHint||(!any?'Optional. Claude can search the web to answer three questions about this problem.':loading?'Searching the web… '+tally+'.':tally+(sources?', '+sources+(sources===1?' source':' sources'):'')+'.'+(failed+idle?' '+(failed+idle)+' not answered.':'')));
+  if(stale)note.append(' ',elem('span',{class:'stale'},'The problem has changed since, so these answers are out of date.'));
+  by('ws-research-open').textContent=any?'View research':'Research with AI';
+  if(state.screen!=='research')return;
+  by('research-title').textContent=problem||r.for||'No problem yet';
+  const status=by('research-status'),text=!any?'Three questions, each answered from a web search.'
+    :loading?'Searching the web… '+tally
+    :failed+idle?tally+'. '+(failed+idle)+(failed?' could not be answered.':' not finished.')
+    :'All 3 answered'+(sources?' from '+sources+(sources===1?' source':' sources'):'')+'.';
+  if(status.dataset.text!==text){status.dataset.text=text;status.replaceChildren(...(loading?[elem('span',{class:'spin','aria-hidden':'true'})]:[]),elem('span',{},text))}
+  const staleBox=by('research-stale');staleBox.hidden=!stale;
+  staleBox.textContent=stale?'These answers are for an earlier version of the problem: “'+r.for+'”. Run the research again to update them.':'';
+  by('research-note').hidden=!done;
+  for(let i=0;i<3;i++)renderCard(i,r.results[i],stale,any);
+  // Once there is an answer to build on, comparing two algorithms is the next step. The manual cases page stays one quiet link away.
+  const run=by('research-run'),al=by('research-algos'),made=state.algos.items.length===2||state.algos.status==='loading';
+  run.hidden=loading>0;run.textContent=any?'Run again':'Run research';
+  by('research-continue').textContent=fromWorkspace?'Back to cases':'Manual cases';
+  al.hidden=!done||loading>0||stale;al.textContent=made?'View the two algorithms':'Compare two algorithms';
+  al.classList.toggle('primary',true);run.classList.toggle('primary',al.hidden);
+}
+// ---- Algorithms: two drafts written from the research answers, shown left and right ----
+const ALGO_SYSTEM='You help an engineer choose how to solve a problem. You are given the problem and research answers about it, with numbered sources. Write two algorithms for solving it that differ in approach or trade-off, for example preventing the failure before it happens versus detecting it afterwards, or a strict check versus a tolerant one. Do not write two variants of the same idea. For each algorithm give: name, at most five words; idea, one sentence on the approach; steps, three to six ordered steps, each one concrete action or check that names the input it reads and what happens on each result; catches, one or two sentences on what it handles well; misses, one or two sentences on what it gets wrong or cannot see; cost, one sentence on the effort to build and run it; sources, the numbers of the listed sources it relies on, or an empty list. Use only the research for facts and figures, and do not invent numbers. Where the research is thin or the problem is vague, state the assumption in the idea. Write plain text with no Markdown. Return exactly two algorithms.';
+const ALGO_SCHEMA={type:'object',additionalProperties:false,required:['algorithms'],properties:{algorithms:{type:'array',items:{type:'object',additionalProperties:false,required:['name','idea','steps','catches','misses','cost','sources'],
+  properties:{name:{type:'string'},idea:{type:'string'},steps:{type:'array',items:{type:'string'}},catches:{type:'string'},misses:{type:'string'},cost:{type:'string'},sources:{type:'array',items:{type:'integer'}}}}}}};
+let algoRun=0;
+// The finished research answers as text, with one source list numbered across all three, and a key that changes when they change.
+function researchDigest(){
+  const r=state.research,list=[],parts=[];
+  r.results.forEach((x,i)=>{if(x?.status!=='done')return;
+    parts.push('Research question '+(i+1)+': '+TITLES[i]+'\n'+x.paras.map(p=>p.map(t=>{if(typeof t==='string')return t;const src=x.sources[t-1];if(!src)return '';
+      let n=list.findIndex(y=>y.url===src.url)+1;if(!n){list.push(src);n=list.length}return ' ['+n+']'}).join('')).join('\n'))});
+  const text=parts.join('\n\n');let h=0;for(const ch of r.for+'\n'+text)h=(h*31+ch.codePointAt(0))|0;
+  return {list,text,basis:text?String(h):''};
+}
+function toAlgos(content,list){
+  let data;try{data=JSON.parse(content.filter(b=>b.type==='text').map(b=>b.text).join(''))}catch{}
+  const txt=v=>typeof v==='string'?v.replace(/\*\*/g,'').replace(/\s+/g,' ').trim():'';
+  const items=(Array.isArray(data?.algorithms)?data.algorithms:[]).slice(0,2).map(x=>({name:txt(x?.name),idea:txt(x?.idea),
+    steps:(Array.isArray(x?.steps)?x.steps:[]).map(t=>txt(t).replace(/^(step\s*)?\d+[.):]\s*/i,'')).filter(Boolean),catches:txt(x?.catches),misses:txt(x?.misses),cost:txt(x?.cost),
+    sources:[...new Set(Array.isArray(x?.sources)?x.sources:[])].filter(n=>Number.isInteger(n)&&list[n-1]).map(n=>({url:list[n-1].url,title:list[n-1].title}))}));
+  if(items.length!==2||items.some(x=>!x.name||!x.steps.length))throw new Error('Claude did not return two algorithms. Try again.');
+  return items;
+}
+async function writeAlgos(){
+  const d=researchDigest();
+  if(state.algos.status==='loading'||!d.text)return;
+  if(!apiKey){keyIssue='missing';settingsOpen=true;renderAiSettings();by('ai-key').focus();return}
+  const run=++algoRun,hadFocus=by('algo-screen').contains(document.activeElement);
+  state.algos={...algos(),status:'loading',basis:d.basis};
+  if(keyIssue==='missing')keyIssue='';
+  save();renderAiSettings();renderResearch();renderAlgos();
+  if(hadFocus)by('algo-title').focus({preventScroll:true});
+  let next;
+  try{
+    const content=await claude({model:state.research.model,max_tokens:16000,output_config:{effort:'medium',format:{type:'json_schema',schema:ALGO_SCHEMA}},system:ALGO_SYSTEM,
+      messages:[{role:'user',content:'Problem: '+state.research.for+'\n\n'+d.text+'\n\nSources:\n'+(d.list.map((x,i)=>(i+1)+'. '+x.title+' ('+x.url+')').join('\n')||'None.')}]});
+    next={...algos(),status:'done',basis:d.basis,items:toAlgos(content,d.list)};
+  }catch(e){next={...algos(),status:'error',error:e.message,code:e.code,basis:d.basis}}
+  if(run!==algoRun)return;
+  state.algos=next;
+  if(next.code===401){keyIssue='rejected';settingsOpen=true}
+  save();renderAiSettings();renderResearch();renderAlgos();
+}
+function openAlgos(){state.screen='algorithms';settingsOpen=!apiKey&&state.algos.items.length!==2;save();render();scrollTo(0,0);by('algo-title').focus({preventScroll:true})}
+by('research-algos').onclick=()=>{openAlgos();if(state.algos.status!=='done'&&state.algos.status!=='loading')writeAlgos()};
+by('ws-algo-open').onclick=()=>{fromWorkspace=true;openAlgos()};
+by('algo-back').onclick=()=>openResearch(fromWorkspace);
+by('algo-settings').onclick=()=>{settingsOpen=!settingsOpen;renderAiSettings();if(settingsOpen)by('ai-key').focus()};
+by('algo-run').onclick=()=>writeAlgos();
+by('algo-continue').onclick=()=>{const back=fromWorkspace;openWorkspace(state);if(back&&!by('ws-algo').hidden)by('ws-algo-open').focus()};
+let algoShown='';
+function renderAlgos(){
+  const a=state.algos,d=researchDigest(),has=a.items.length===2,loading=a.status==='loading',stale=has&&a.basis!==d.basis;
+  // Workspace: one compact row that leads back to the two drafts.
+  by('ws-algo').hidden=!has;
+  if(has)by('ws-algo-note').textContent=a.items[0].name+' and '+a.items[1].name+', side by side.';
+  if(state.screen!=='algorithms')return;
+  by('algo-title').textContent=state.research.for||state.problem.trim()||'No problem yet';
+  const answers=state.research.results.filter(x=>x?.status==='done').length;
+  const status=by('algo-status'),text=loading?'Writing two algorithms from your research…'
+    :has?'Two ways to solve it, written from '+(answers===1?'1 research answer':answers+' research answers')+'.'
+    :a.status==='error'?'The algorithms could not be written.'
+    :d.text?'Two ways to solve it, written from your research answers.':'Run the research first. The algorithms are written from its answers.';
+  if(status.dataset.text!==text){status.dataset.text=text;status.replaceChildren(...(loading?[elem('span',{class:'spin','aria-hidden':'true'})]:[]),elem('span',{},text))}
+  by('algo-stale').hidden=!stale;by('algo-note').hidden=!has;
+  const sig=JSON.stringify([a,!!d.text]),out=by('algo-out');
+  if(sig!==algoShown){
+    const was=out.firstElementChild?.dataset.state,focusAt=[...out.children].findIndex(c=>c.contains(document.activeElement));
+    const tag=i=>elem('p',{class:'tag'},'Algorithm '+'AB'[i]);
+    let cards;
+    if(has)cards=a.items.map((x,i)=>elem('article',{class:'algo'+(was&&was!=='done'?' fresh':''),'data-state':'done',tabindex:'-1','aria-labelledby':'algo-name-'+i},
+      tag(i),elem('h2',{id:'algo-name-'+i},x.name),elem('p',{class:'idea'},x.idea),
+      elem('ol',{class:'steps'},...x.steps.map(t=>elem('li',{},t))),
+      ...[['Catches',x.catches],['Misses',x.misses],['Cost',x.cost]].map(([k,v])=>elem('div',{class:'fact'},elem('h3',{},k),elem('p',{},v||'Not stated.'))),
+      ...(!x.sources.length?[elem('div',{class:'srcs'})]:[elem('div',{class:'srcs'},elem('h3',{},'Leans on'),elem('ol',{},...x.sources.map(src=>{const host=hostOf(src.url);return elem('li',{},elem('a',{href:/^https?:\/\//.test(src.url)?src.url:'#',target:'_blank',rel:'noopener noreferrer'},src.title),...(host&&!src.title.includes(host)?[elem('span',{},' · '+host)]:[]))})))])));
+    else if(loading)cards=[0,1].map(i=>elem('article',{class:'algo','data-state':'loading'},tag(i),elem('div',{class:'skel','aria-hidden':'true'},elem('span'),elem('span'),elem('span'),elem('span'),elem('span'))));
+    else if(a.status==='error')cards=[elem('article',{class:'algo wide','data-state':'error',tabindex:'-1'},elem('p',{class:'err'},a.error),
+      a.code===401?elem('button',{type:'button',on:['click',()=>{settingsOpen=true;renderAiSettings();by('ai-key').focus();by('ai-key').select()}]},'Change key'):elem('button',{type:'button',on:['click',()=>writeAlgos()]},'Try again'))];
+    else cards=[];
+    out.replaceChildren(...cards);algoShown=sig;
+    if(focusAt>=0)(out.children[focusAt]?.querySelector('button')||out.children[focusAt]||by('algo-title')).focus({preventScroll:true});
+  }
+  const run=by('algo-run');
+  run.hidden=loading||!d.text;run.textContent=has?'Write again':a.status==='error'?'Try again':'Write two algorithms';run.classList.toggle('primary',!has);
+  by('algo-bar').hidden=run.hidden;
+  by('algo-continue').textContent=fromWorkspace?'Back to cases':'Manual cases';
 }
 render();
 </script></body></html>
